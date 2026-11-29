@@ -108,6 +108,55 @@ tbody tr:first-child{border-left:4px solid var(--gold)}
 #box .cap{background:var(--gold);color:#1a1200;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px}
 #box .none{color:var(--mut);padding:10px}
 #x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:1.6rem;line-height:1;color:var(--mut);cursor:pointer}
+
+/* ===== Ajustes móvil ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{max-width:100%}
+h1,h2,.match .t,td{overflow-wrap:anywhere}
+/* El menú se centra solo si cabe; si no, se puede deslizar desde la primera pestaña */
+nav{justify-content:flex-start;-webkit-overflow-scrolling:touch;padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
+nav a{min-height:40px;display:inline-flex;align-items:center}
+main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* Sin efectos "hover" pegados en pantallas táctiles */
+@media (hover:none){.card:hover{transform:none;box-shadow:var(--sh);border-color:var(--bd)}nav a:hover{transform:none}.logos img:hover{transform:none}tbody tr:hover{background:inherit}}
+#box{max-height:85vh;max-height:85dvh}
+#x{width:44px;height:44px;top:4px;right:4px}
+@media (max-width:600px){
+  header{padding:26px 12px 20px}
+  h1{letter-spacing:1px}
+  .logos img{width:46px;height:46px}
+  main{padding-top:14px;padding-bottom:32px}
+  section{margin:16px 0}
+  .card{padding:14px}
+  .team{padding:14px;gap:12px}
+  /* Tablas: caben en pantalla sin scroll lateral */
+  .tbl{padding:4px 6px}
+  table{min-width:0;font-size:.78rem}
+  th,td{padding:8px 3px}
+  th{font-size:.62rem}
+  td .crest{width:22px;height:22px;margin-right:4px}
+  td:nth-child(2),th:nth-child(2){padding-left:6px}
+  .pts{font-size:.95rem}
+  /* Partidos */
+  .match{gap:8px}
+  .match .t{font-size:.82rem}
+  .match .crest{width:52px;height:52px}
+  .score{font-size:1.4rem;min-width:0;padding:4px 10px;letter-spacing:1px}
+  .meta{font-size:.7rem;letter-spacing:.8px}
+  .friendly .goals{font-size:.82rem;gap:8px}
+  /* MVP */
+  .mvp{padding:16px;gap:12px}
+  .mvp .big{font-size:2.4rem}
+  .mvp h3{font-size:1.2rem}
+  .mvp::after{font-size:4rem}
+}
+@media (max-width:360px){
+  table{font-size:.72rem}
+  th,td{padding:7px 2px}
+  td .crest{display:none}
+  .match .crest{width:44px;height:44px}
+}
 </style></head><body>
 <header><h1>⚽ Liga de Fútbol Sala</h1><p>Temporada 2026/2027</p><div class="logos" id="logos"></div></header>
 <nav><a href="#clasificacion">Clasificación</a><a href="#resultados">Resultados</a><a href="#amistosos">Amistosos</a><a href="#mvp">MVP</a><a href="#goleadores">Goleadores</a><a href="#asistentes">Asistentes</a><a href="#sanciones">Sanciones</a></nav>
